@@ -1,4 +1,4 @@
-import { AppBar, Button, Switch, Toolbar, Typography } from "@mui/material"
+import { AppBar, Switch, Toolbar, Typography } from "@mui/material"
 import { useContext } from "react";
 import ThemeContext from "../context/ThemeContext";
 
@@ -18,21 +18,11 @@ const Navbar = () => {
                     variant="h6">
                     DevTask
                 </Typography>
-                <Button className="min-w-0 px-3 py-2 font-semibold normal-case text-inherit max-[560px]:px-1.5 max-[560px]:text-xs" color="inherit">
-                    Dashboard
-                </Button>
 
-                <Button className="min-w-0 px-3 py-2 font-semibold normal-case text-inherit max-[560px]:px-1.5 max-[560px]:text-xs" color="inherit">
-                    Tasks
-                </Button>
-
-                <Button className="min-w-0 px-3 py-2 font-semibold normal-case text-inherit max-[560px]:px-1.5 max-[560px]:text-xs" color="inherit">
-                    GitHub
-                </Button>
-                <Switch
+                <Switch 
                   checked={theme === "dark"}
                 onChange={toggleTheme}
-                className="ml-1" />
+                className="ml-2" />
             </Toolbar>
         </AppBar>
     )
