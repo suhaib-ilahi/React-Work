@@ -3,6 +3,7 @@ import EisenhowerMatrix from '../components/eisenhower/EisenhowerMatrix'
 import { quadrants } from '../components/eisenhower/quadrants'
 import { useDispatch } from 'react-redux';
 import { addTask } from '../redux/taskSlice';
+import QuoteCard from '../components/QuoteCard'
 
 const Task = () => {
     const dispatch = useDispatch();
@@ -49,6 +50,8 @@ const Task = () => {
                     <option value="completed">Completed tasks</option>
                 </select>
             </header>
+
+            <QuoteCard />
             
             <form onSubmit={(e) => handleAddTask(e)} className="mb-8 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:grid-cols-[minmax(0,1fr)_13rem_12rem_auto] sm:items-end">
                 <label className="text-sm font-semibold text-slate-700 dark:text-slate-200">
