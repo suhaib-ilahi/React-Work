@@ -1,10 +1,8 @@
-import React, { createContext } from 'react'
+import { configureStore } from '@reduxjs/toolkit'
+import taskReducer from './taskSlice.js'
 
-const store = () => {
-    const context = createContext();
-  return (
-    <div>store</div>
-  )
-}
-
-export default store
+export const store = configureStore({
+  reducer : {
+    taskManager : taskReducer,
+  },
+ })

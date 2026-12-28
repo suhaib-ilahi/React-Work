@@ -1,6 +1,13 @@
+import { useDispatch, useSelector } from 'react-redux'
+import { removeTask, toggleTask } from '../../redux/taskSlice'
 import TaskItem from './TaskItem'
 
-const TaskList = ({ tasks, onToggleTask, onDeleteTask }) => {
+const TaskList = ({ quadrantId }) => {
+    const dispatch = useDispatch()
+    const tasks = useSelector((state) =>
+        state.taskManager.tasks.filter((task) => task.quadrant === quadrantId)
+    )
+
     if (tasks.length === 0) {
         return (
             <div className="mt-4 rounded-lg border border-dashed border-white/50 bg-black/5 px-2 py-2 text-xs text-white/75">
@@ -15,8 +22,8 @@ const TaskList = ({ tasks, onToggleTask, onDeleteTask }) => {
                 <TaskItem
                     key={task.id}
                     task={task}
-                    onToggle={onToggleTask}
-                    onDelete={onDeleteTask}
+                    onToggle={(taskId) => dispatch(toggleTask(taskId))}
+                    onDelete={(taskId) => dispatch(removeTask(taskId))}
                 />
             ))}
         </div>

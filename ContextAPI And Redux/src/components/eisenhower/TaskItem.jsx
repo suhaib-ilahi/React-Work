@@ -8,7 +8,7 @@ const TaskItem = ({ task, onToggle, onDelete }) => (
             onChange={() => onToggle(task.id)}
         />
         <div className="min-w-0 flex-1">
-            <p className={`break-words text-sm font-semibold ${task.completed ? 'text-slate-400 line-through' : 'text-slate-800 dark:text-slate-100'}`}>
+            <p className={`wrap-break-word text-sm font-semibold ${task.completed ? 'text-slate-400 line-through' : 'text-slate-800 dark:text-slate-100'}`}>
                 {task.title}
             </p>
             {task.deadline && (

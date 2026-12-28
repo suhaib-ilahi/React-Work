@@ -9,8 +9,8 @@ const Navbar = () => {
         <AppBar
             className={`sticky top-0 z-10 shadow-md transition-colors duration-200  ${
   theme === "dark"
-    ? "!bg-slate-900 !text-white"
-    : "!bg-white !text-slate-900"
+    ? "bg-slate-900! text-white!"
+    : "bg-white! text-slate-900!"
 }`}>
             <Toolbar className="min-h-16 w-full gap-2 px-6 max-[560px]:gap-0 max-[560px]:px-3">
                 <Typography
