@@ -1,15 +1,21 @@
 import { useState } from 'react'
 import EisenhowerMatrix from '../components/eisenhower/EisenhowerMatrix'
 import { quadrants } from '../components/eisenhower/quadrants'
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { addTask } from '../redux/taskSlice';
+import { setFilter } from '../redux/filterTaskSlice';
 import QuoteCard from '../components/QuoteCard'
 
 const Task = () => {
     const dispatch = useDispatch();
+    const statusFilter = useSelector((state) => state.filter.status)
     const [task, setTask] = useState("");
     const [matrixSection, setMatrixSection] = useState(quadrants[0].id);
     const [deadline, setDeadline] = useState("");
+
+    const handleFilterChange = (e) => {
+        dispatch(setFilter(e.target.value))
+    }
 
     const handleAddTask = (e) => {
         e.preventDefault()
@@ -42,9 +48,9 @@ const Task = () => {
                 <select
                     aria-label="Filter tasks"
                     className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus:ring-blue-900"
-                    defaultValue="all"
+                    value={statusFilter}
+                    onChange={handleFilterChange}
                 >
-                    {/* handle the tasks filter. */}
                     <option value="all">All tasks</option>
                     <option value="active">Active tasks</option>
                     <option value="completed">Completed tasks</option>
@@ -61,7 +67,6 @@ const Task = () => {
                         placeholder="e.g. Prepare project presentation"
                         value={task}
                         onChange={(e) => setTask(e.target.value)}
-
 
                     />
                 </label>
